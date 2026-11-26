@@ -1,5 +1,6 @@
 from PyQt5.QtWidgets import QWidget, QApplication
 
+from inst import txt_title, win_width, win_height, win_x, win_y
 
 class MainWin(QWidget):
   def __init__(self):
@@ -11,7 +12,10 @@ class MainWin(QWidget):
 
 
   def set_appear(self):
-    1
+    self.setWindowTitle(txt_title)
+    self.resize(win_width,win_height)
+    self.move(win_x,win_y)
+    
 
   def initUI(self):
     pass
