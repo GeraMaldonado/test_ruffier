@@ -1,6 +1,6 @@
-from PyQt5.QtWidgets import QWidget, QApplication
-
-from inst import txt_title, win_width, win_height, win_x, win_y
+from PyQt5.QtWidgets import QWidget, QApplication, QLabel, QPushButton, QVBoxLayout
+from PyQt5.QtCore import Qt
+from inst import txt_title, win_width, win_height, win_x, win_y, txt_hello, txt_instruction, txt_next
 
 class MainWin(QWidget):
   def __init__(self):
@@ -18,7 +18,14 @@ class MainWin(QWidget):
     
 
   def initUI(self):
-    pass
+    self.hello_txt = QLabel(txt_hello)
+    self.instruction = QLabel(txt_instruction)
+    self.button = QPushButton(txt_next)
+    self.layout = QVBoxLayout()
+    self.layout.addWidget(self.hello_txt)
+    self.layout.addWidget(self.instruction)
+    self.layout.addWidget(self.button, alignment= Qt.AlignCenter)
+    self.setLayout(self.layout)
 
   def connection(self):
     1
